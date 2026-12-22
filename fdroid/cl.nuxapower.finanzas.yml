@@ -1,0 +1,38 @@
+# F-Droid metadata template for Finanzas (cl.nuxapower.finanzas).
+#
+# Note on distribution:
+#   This app uses Firebase Auth, Cloud Firestore, and Google Credential Manager /
+#   Play Services. Those proprietary dependencies are incompatible with the
+#   upstream F-Droid main repository inclusion policy, so builds are distributed
+#   via the self-hosted private F-Droid repository ("Nuxapower Apps") using
+#   scripts/publicar-apk.sh or via direct GitHub Release APKs.
+#
+# Fill in SourceCode, IssueTracker, License, and repo-specific build commit/tag
+# before feeding this file into fdroidserver.
+
+Categories:
+  - Money
+License: Apache-2.0
+SourceCode: https://github.com/tucunar-labs/finanzas
+IssueTracker: https://github.com/tucunar-labs/finanzas/issues
+
+AutoName: Finanzas
+
+AntiFeatures:
+  NonFreeNet:
+    en-US: Uses Firebase Auth and Cloud Firestore for household sync.
+  NonFreeDep:
+    en-US: Depends on Google Play Services / Credential Manager for Google Sign-In.
+
+Builds:
+  - versionName: "1.3.0"
+    versionCode: 14
+    commit: v1.3.0
+    subdir: app
+    gradle:
+      - yes
+
+AutoUpdateMode: Version v%v
+UpdateCheckMode: Tags ^v[0-9]+\.[0-9]+\.[0-9]+$
+CurrentVersion: "1.3.0"
+CurrentVersionCode: 14

@@ -64,5 +64,19 @@ class PresupuestoTest {
         assertNull(e.origen)
         assertEquals(listOf("super", "ocio", "viejo"), e.sinPresupuesto.map { it.categoria.id })
         assertEquals(0, e.totalPresupuesto)
+        assertEquals(0f, e.lineas.first().fraccion, 0.001f)
+    }
+
+    @Test fun archivadaConPresupuestoEIgnoraIngresos() {
+        val porMes = mapOf(
+            sep to mapOf("super" to 100_000L),
+            oct to mapOf("super" to 120_000L, "viejo" to 10_000L, "sueldo" to 500_000L),
+        )
+        val e = calcularPresupuesto(emptyList(), cats, porMes, oct)
+        assertEquals(oct, e.origen)
+        assertEquals(listOf("super", "viejo"), e.conPresupuesto.map { it.categoria.id })
+        assertEquals(listOf("ocio"), e.sinPresupuesto.map { it.categoria.id })
+        assertEquals(130_000, e.totalPresupuesto)
+        assertEquals(0, e.excedidas)
     }
 }

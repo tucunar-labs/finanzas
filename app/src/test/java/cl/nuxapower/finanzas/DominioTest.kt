@@ -80,15 +80,43 @@ class DominioTest {
     @Test fun variacionPorcentual() {
         assertEquals(100, variacion(40_000, 20_000))
         assertEquals(-50, variacion(10, 20))
+        assertEquals(0, variacion(20, 20))
+        assertEquals(-100, variacion(0, 20))
         assertNull(variacion(10, 0))
+    }
+
+    @Test fun resumenVacioYSinReferencias() {
+        val vacio = calcularResumen(emptyList(), emptyList(), emptyList(), YearMonth.of(2026, 10), hoy = LocalDate.of(2026, 11, 1))
+        assertEquals(0, vacio.ingresos)
+        assertEquals(0, vacio.gastos)
+        assertEquals(0, vacio.balance)
+        assertTrue(vacio.gastoPorCategoria.isEmpty())
+        assertTrue(vacio.gastoPorPersona.isEmpty())
+        assertEquals(6, vacio.tendencia.size)
+        assertTrue(vacio.tendencia.all { it.ingresos == 0L && it.gastos == 0L })
+
+        val huerfano = listOf(mov("h", Tipo.GASTO, 5_000, "desconocida", "nadie", "2026-10-10"))
+        val r = calcularResumen(huerfano, emptyList(), emptyList(), YearMonth.of(2026, 10), hoy = LocalDate.of(2026, 11, 1))
+        assertEquals("Sin categoría", r.gastoPorCategoria.single().nombre)
+        assertEquals("?", r.gastoPorPersona.single().nombre)
     }
 
     @Test fun csv() {
         val csv = generarCsv(movs, cats, pers)
-        val lineas = csv.removePrefix("﻿").trimEnd().split("\r\n")
+        val lineas = csv.removePrefix("\uFEFF").trimEnd().split("\r\n")
         assertEquals("fecha;tipo;monto;categoria;persona;nota;creado_por", lineas[0])
         assertEquals(6, lineas.size)
         assertEquals("2026-09-01;Ingreso;800000;Sueldo;Cata;;Cata", lineas[1])
         assertTrue(lineas.contains("2026-10-03;Gasto;10000;Ocio;Cata;\"cine; \"\"pop\"\"\";Cata"))
+    }
+
+    @Test fun csvVacioYConSaltoDeLinea() {
+        val vacio = generarCsv(emptyList(), emptyList(), emptyList())
+        assertTrue(vacio.startsWith("\uFEFF"))
+        assertEquals("fecha;tipo;monto;categoria;persona;nota;creado_por\r\n", vacio.removePrefix("\uFEFF"))
+
+        val conSalto = listOf(mov("s", Tipo.GASTO, 1_500, "inexistente", "x", "2026-10-05", "linea 1\nlinea 2"))
+        val csv = generarCsv(conSalto, emptyList(), emptyList()).removePrefix("\uFEFF")
+        assertTrue(csv.endsWith("2026-10-05;Gasto;1500;;;\"linea 1\nlinea 2\";\r\n"))
     }
 }

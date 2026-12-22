@@ -1,0 +1,3 @@
+- Nuevo ícono adaptable y logo en la pantalla de inicio de sesión.
+- Vista de presupuesto restante en vivo al ingresar un gasto.
+- Variante debug independiente (.dev) para pruebas locales con emuladores.

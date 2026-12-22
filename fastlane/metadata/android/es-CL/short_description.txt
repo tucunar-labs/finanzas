@@ -1,0 +1,1 @@
+Control de gastos e ingresos para hogares de hasta 2 personas, offline-first.
