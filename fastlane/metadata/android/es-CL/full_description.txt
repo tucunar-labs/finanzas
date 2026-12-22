@@ -1,0 +1,11 @@
+Finanzas es una aplicación Android para llevar gastos e ingresos de una pareja o un hogar de hasta 2 personas, en pesos chilenos (CLP).
+
+Funciones principales:
+- Ingreso rápido: teclado propio con suma de boletas (+), categoría, persona, fecha y notas sugeridas.
+- Widget de inicio "Gasto rápido" con acceso directo a las categorías de gasto.
+- Presupuesto mensual por categoría con barra de avance y herencia del último mes definido.
+- Movimientos agrupados por día, con neto diario, filtros, búsqueda global, edición, duplicado y deshacer.
+- Resumen mensual con variación frente al mes anterior (mismo período si el mes sigue en curso), desglose por categoría y persona, y tendencia de 6 meses.
+- Categorías personalizables (crear, editar emoji/color, archivar y reordenar).
+- Exportación CSV compatible con Excel (UTF-8 con BOM y separador ";").
+- Funcionamiento sin conexión con sincronización automática al reconectar y tema claro/oscuro dinámico.

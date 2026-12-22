@@ -165,6 +165,43 @@ la otra lo ingresa en **Unirme**.
 - Fuera de alcance (no implementado): metas, múltiples monedas, fotos, importación bancaria,
   notificaciones, división de deudas. (Presupuestos se agregó después a pedido.)
 
+## CI, releases y metadatos F-Droid
+
+El repositorio incluye metadatos compatibles con Fastlane/F-Droid:
+
+- `fastlane/metadata/android/es-CL/`: título, descripciones y changelog (`changelogs/<versionCode>.txt`).
+- `fdroid/cl.nuxapower.finanzas.yml`: plantilla de receta F-Droid (con `AntiFeatures` documentados).
+
+> **Nota sobre distribución FOSS:** esta app depende de Firebase Auth, Cloud Firestore y Google Credential
+> Manager / Play Services para la autenticación con Google y la sincronización del hogar. Por esas
+> dependencias propietarias no califica para el repositorio principal de F-Droid, por lo que se distribuye
+> mediante repositorio F-Droid privado (p. ej. "Nuxapower Apps") o APKs directos con checksum SHA-256.
+
+- **CI (`.github/workflows/ci.yml`)**: en cada push (`master`, `main`, `feat/**`) y pull request ejecuta
+  `./gradlew testDebugUnitTest assembleDebug`, genera `SHA256SUMS.txt` y publica como artefactos los reportes
+  de tests (`unit-test-reports`) y el APK debug (`finanzas-debug-apk`).
+- **Release (`.github/workflows/release.yml`)**: al crear un tag `v*` (o mediante `workflow_dispatch`)
+  corre los tests unitarios, compila el APK release, calcula `SHA256SUMS.txt` y publica un GitHub Release con
+  ambos archivos adjuntos.
+
+Secretos opcionales en GitHub Actions (si no están definidos, CI usa un `google-services.json` ficticio para
+validar compilación y tests, y Release genera un APK sin firmar):
+
+| Secreto | Uso |
+|---|---|
+| `GOOGLE_SERVICES_JSON` | Contenido de `app/google-services.json` (necesario para Auth/Firestore reales) |
+| `GOOGLE_SERVICES_JSON_DEBUG` | Contenido de `app/src/debug/google-services.json` (opcional en CI) |
+| `RELEASE_KEYSTORE_BASE64` | Keystore release codificado en base64 |
+| `RELEASE_STORE_PASSWORD` | Contraseña del keystore |
+| `RELEASE_KEY_ALIAS` | Alias de la llave release |
+| `RELEASE_KEY_PASSWORD` | Contraseña de la llave release |
+
+Verificar la integridad de un APK descargado antes de instalar:
+
+```bash
+sha256sum -c SHA256SUMS.txt
+```
+
 ## Licencia
 
 Apache License 2.0. Ver [`LICENSE`](LICENSE), [`NOTICE`](NOTICE) y
